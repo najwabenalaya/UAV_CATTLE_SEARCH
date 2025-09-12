@@ -386,9 +386,10 @@ for j in set_J:
 
 objective = sum(w[j,t] * t for t in time_horizon for j in set_J )
 detection = sum(w.values())
-m.setObjective(objective, GRB.MINIMIZE)
+#m.setObjective(objective, GRB.MINIMIZE)
 
-# m.setObjective(detection, GRB.MAXIMIZE)
+#m.setObjective(detection - 0.18*objective, GRB.MAXIMIZE)
+m.setObjective(detection, GRB.MAXIMIZE)
 # m.addConstr(detection >= 0.85)
 
 ############################################# constrained path
@@ -575,8 +576,8 @@ for x in range(SIZE_X):
     for y in range(SIZE_Y):
         prob_map[y,x] = true_dist[pos_to_index(x,y)-1]
 plot_trajectory.plot_trajectory(dir_name, drone_index_pos_list, SIZE_X, SIZE_Y, prob_map=prob_map)
-# # plot_trajectory.plot_trajectory(dir_name, drone_index_pos_list, SIZE_X, SIZE_Y, prob_map=density_dist)
-# plot_trajectory.plot_trajectory(dir_name, drone_index_pos_list, SIZE_X, SIZE_Y, prob_map=joint_state)
+#plot_trajectory.plot_trajectory(dir_name, drone_index_pos_list, SIZE_X, SIZE_Y, prob_map=density_dist)
+#plot_trajectory.plot_trajectory(dir_name, drone_index_pos_list, SIZE_X, SIZE_Y, prob_map=joint_state)
 
 plt.show()
 

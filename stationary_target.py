@@ -441,7 +441,7 @@ M = 100
 DEFAULT_SIZE_X = 3
 DEFAULT_SIZE_Y = 3
 DEFAULT_SEED = 1
-DEFAULT_HOVER_TIME = 5
+DEFAULT_HOVER_TIME = 1
 DEFAULT_SPEED = 1
 
 prefix = "ucsst"
@@ -619,12 +619,9 @@ c = 1
 for i in set_V:
     outgoing_edges = [x[i,j] for j in set_W if j != i]
     incoming_edges = [x[j,i] for j in set_W if j != i]
-    constr_flow = m.addConstr(
-      lhs=grp.quicksum( incoming_edges),
-      sense=GRB.EQUAL,
-      rhs=grp.quicksum( outgoing_edges))
-    constr_visits = m.addConstr(
-      lhs=grp.quicksum( incoming_edges),sense=GRB.EQUAL, rhs=c) # XXX: can be GRB.LESS_EQUAL
+    # constr_flow = m.addConstr(lhs=grp.quicksum( incoming_edges), sense=GRB.EQUAL, rhs=grp.quicksum( outgoing_edges))
+    constr_flow = m.addConstr(sum(incoming_edges) == sum(outgoing_edges))
+    constr_visits = m.addConstr(lhs=grp.quicksum( incoming_edges),sense=GRB.EQUAL, rhs=c) # XXX: can be GRB.LESS_EQUAL
 
 for i in [start_index]:
     outgoing_edges = [x[i,j] for j in set_W if j != i]

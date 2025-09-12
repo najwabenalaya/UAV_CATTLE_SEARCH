@@ -194,7 +194,7 @@ if True:
     print("----")
     for i in range(0, 10):
         print(p)
-        p = p @ transition_matrix.T
+      #  p = p @ transition_matrix.T
 
 # %%
 
@@ -400,7 +400,7 @@ solving_info = {
 with open(dir_name + "/solving-info.json", "w") as f:
     json.dump(solving_info, f)
 
-import plot_trajectory
+#import save_trajectory
 
 prob_map = np.zeros((SIZE_Y, SIZE_X))
 print(initial_dist)
